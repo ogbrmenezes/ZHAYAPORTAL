@@ -1,0 +1,437 @@
+ /* CSS do Portal AZHAYA */
+        :root {
+            --cor-primaria: #1a237e; /* Azul do logo */
+            --cor-secundaria: #ffffff; /* Branco do logo */
+            --cor-texto: #333333;
+            --fonte-padrao: sans-serif;
+        }
+
+body {
+    /* CORREÇÃO: Usando um hífen ou underscore */
+    background-image: url('robozhazfundo.png'); 
+    
+    background-repeat: no-repeat;
+    background-position: right top;
+    background-size: auto 100vh;
+    /* ... e o restante do seu CSS ... */
+
+    
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden; /* Evita rolagem horizontal indesejada se a imagem for muito larga */
+}
+
+        .header-portal {
+            background-color: var(--cor-primaria);
+            color: var(--cor-secundaria);
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header-portal h1 {
+            margin: 0;
+            font-size: 2em;
+            font-weight: bold;
+        }
+
+        .logo img {
+            height: 50px; /* Ajuste o tamanho da logo conforme necessário */
+        }
+
+        .opcoes-menu a {
+            color: var(--cor-secundaria);
+            text-decoration: none;
+            margin-left: 20px;
+            font-weight: bold;
+        }
+
+        .opcoes-menu a:hover {
+            text-decoration: underline;
+        }
+
+        .conteudo-portal {
+            padding: 20px;
+        }
+
+        .secao {
+            display: none;
+            margin-top: 20px;
+        }
+
+        .secao.ativa {
+            display: block;
+        }
+        
+        /* Estilos de lista e cards */
+        .lista-vendedores, .lista-clientes, .lista-produtos, .lista-opcoes {
+            list-style: none;
+            padding: 0;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .card {
+            background-color: #f0f0f0;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            cursor: pointer;
+            transition: transform 0.2s;
+            width: 200px;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card h3 {
+            margin: 0;
+            font-size: 1.2em;
+        }
+
+        .produto-detalhes {
+            background-color: #f9f9f9;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        
+        .produto-detalhes h2 {
+            color: var(--cor-primaria);
+        }
+
+        .tabela-especificacoes {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        .tabela-especificacoes th, .tabela-especificacoes td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: left;
+        }
+        
+        .back-button {
+            display: inline-block;
+            margin-bottom: 20px;
+            text-decoration: none;
+            color: var(--cor-primaria);
+            font-weight: bold;
+        }
+        
+        .upload-section {
+            background-color: #e6e6e6;
+            padding: 20px;
+            border-radius: 8px;
+            max-width: 500px;
+            margin: auto;
+            text-align: center;
+        }
+        
+        #upload-form {
+            margin-top: 15px;
+
+
+        }
+
+
+        /* Estilo geral para a seção de upload mais moderna */
+.upload-moderno {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 50vh; /* Garante que a box fique centralizada na tela */
+    padding: 0;
+}
+
+.upload-box {
+    width: 400px;
+    background-color: #f7f7f7; /* Um cinza claro para destacar do fundo branco do .conteudo-portal */
+    border-radius: 12px;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15); /* Sombra suave para parecer um pop-up */
+    overflow: hidden;
+}
+
+.upload-header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    background-color: var(--cor-primaria); /* Azul escuro da marca */
+    color: #fff;
+    padding: 20px;
+    text-align: center;
+}
+
+.robo-icon img {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    /* Se a imagem do robô tiver fundo branco e você quiser tirar, ajuste aqui */
+}
+
+.upload-header h2 {
+    margin: 0;
+    font-size: 1.5em;
+    font-weight: 600;
+}
+
+.upload-body {
+    padding: 25px;
+}
+
+.upload-body p {
+    text-align: center;
+    margin-bottom: 25px;
+    color: var(--cor-texto);
+}
+
+/* Estilizando o campo de arquivo e o botão de envio */
+.file-input-container {
+    display: flex;
+    align-items: center;
+    margin-bottom: 20px;
+    gap: 10px;
+}
+
+.custom-file-button {
+    background-color: #e0e0e0;
+    color: var(--cor-texto);
+    padding: 10px 15px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background-color 0.2s;
+}
+
+.custom-file-button:hover {
+    background-color: #d0d0d0;
+}
+
+.file-name {
+    font-size: 0.9em;
+    color: #666;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.submit-button {
+    width: 100%;
+    background-color: #28a745; /* Verde para ação de 'Registrar' */
+    color: #fff;
+    padding: 12px;
+    border: none;
+    border-radius: 6px;
+    font-size: 1.1em;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.submit-button:hover {
+    background-color: #218838;
+}
+
+/* Container para alinhar os botões */
+.action-buttons {
+    display: flex;
+    gap: 10px; /* Espaço entre os botões */
+    margin-top: 20px;
+}
+
+/* Estilo do botão primário (Enviar e Registrar) - APENAS GARANTINDO QUE ELE FIQUE FLEXÍVEL */
+.submit-button {
+    flex-grow: 1; /* Permite que o botão ocupe o espaço restante */
+    /* ... mantenha os estilos de cor verde, etc. que você já tem ... */
+}
+
+/* NOVO: Estilo para o botão Voltar (secundário) */
+.back-button-upload {
+    flex-grow: 1; /* Permite que o botão ocupe o espaço restante */
+    background-color: #e0e0e0; /* Fundo cinza claro */
+    color: #333; /* Texto escuro */
+    padding: 12px;
+    border: none;
+    border-radius: 6px;
+    font-size: 1.1em;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.back-button-upload:hover {
+    background-color: #cccccc; /* Escurece um pouco no hover */
+}
+
+        /* CSS do Chatbot */
+.chatbot-container {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 1000;
+}
+
+.chatbot-toggle {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background-color: var(--cor-primaria);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.chatbot-toggle img {
+    width: 40px;
+    height: 40px;
+}
+
+.chatbot-window {
+    width: 320px;
+    height: 400px;
+    background-color: #fff;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    overflow: hidden;
+    display: none; /* Escondido por padrão */
+    flex-direction: column;
+    margin-bottom: 10px;
+}
+
+.chatbot-window.visible {
+    display: flex;
+}
+
+.chatbot-header {
+    background-color: var(--cor-primaria);
+    color: #fff;
+    padding: 15px;
+    font-weight: bold;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.close-btn {
+    font-size: 1.5em;
+    cursor: pointer;
+}
+
+.chatbot-body {
+    flex-grow: 1;
+    padding: 15px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+}
+
+.chatbot-message {
+    background-color: #f1f1f1;
+    border-radius: 10px;
+    padding: 10px;
+    margin-bottom: 10px;
+    align-self: flex-start;
+}
+
+.chatbot-options {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: auto;
+}
+
+.chatbot-options button {
+    padding: 10px;
+    border: 1px solid var(--cor-primaria);
+    background-color: transparent;
+    color: var(--cor-primaria);
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.chatbot-options button:hover {
+    background-color: var(--cor-primaria);
+    color: #fff;
+}
+/* CSS do Chatbot (Adições para Maximizar e Botão de Início) */
+.chatbot-window.maximized {
+    width: 600px;
+    height: 600px;
+    right: 50px;
+    bottom: 50px;
+}
+
+.chatbot-header .header-buttons {
+    display: flex;
+    gap: 10px;
+}
+
+.chatbot-header .maximize-btn,
+.chatbot-header .close-btn {
+    font-size: 1.5em;
+    cursor: pointer;
+    font-weight: bold;
+    line-height: 1; /* Alinha o texto na vertical */
+}
+
+.home-btn {
+    padding: 10px 15px;
+    border: none;
+    background-color: var(--cor-primaria);
+    color: #fff;
+    border-radius: 5px;
+    cursor: pointer;
+    align-self: flex-end; /* Alinha o botão à direita */
+    margin-top: 10px;
+}
+
+/* 1. Ajuste no Cabeçalho para usar Flexbox */
+.chatbot-header {
+    display: flex;
+    justify-content: space-between; /* Garante que os itens nas extremidades se separem */
+    align-items: center;
+    background-color: var(--cor-primaria);
+    color: #fff;
+    padding: 15px;
+    font-weight: bold;
+}
+
+/* 2. Mantém o nome Zhaya na esquerda */
+.header-left {
+    display: flex;
+    align-items: center;
+    gap: 10px; 
+    /* Esta div agora só contém o nome "Zhaya" (ou "Assistente Virtual" dependendo da sua versão) */
+    /* Vamos mover o botão "New Chat" para o lado direito no HTML */
+}
+
+/* 3. Estilo do botão New Chat no cabeçalho (pode manter o que já tinha) */
+.home-btn {
+    padding: 5px 10px;
+    border: 1px solid #fff; 
+    background-color: transparent;
+    color: #fff;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 0.8em;
+    font-weight: normal;
+    
+    /* Adicionando margem para afastar do nome */
+    margin-right: 15px; 
+    
+    /* O mais importante: garantir que ele não apareça a menos que seja chamado pelo JS */
+    display: none; 
+}
+
+.home-btn:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+}

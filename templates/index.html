@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZHAYA</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <header class="header-portal">
+        <div class="logo">
+            <img src="{{ url_for('static', filename='logo-zhaz.png') }}" alt="Logo Zhaz">
+        </div>
+        <h1>ZHAYA</h1>
+        <nav class="opcoes-menu">
+            <a href="#" onclick="mostrarSecao('vendedores', true)">Vendedores</a>
+            <a href="#" onclick="mostrarSecao('clientes')">Clientes</a>
+            <a href="#" onclick="mostrarSecao('upload-planilha')">Registrar</a>
+        </nav>
+    </header>
+
+    <main class="conteudo-portal">
+
+        <section id="inicial" class="secao ativa">
+           
+        </section>
+
+        <section id="vendedores" class="secao">
+            <h2>Vendedores</h2>
+            <ul class="lista-vendedores"></ul>
+        </section>
+
+        <section id="vendedor-clientes" class="secao">
+            <a href="#" onclick="mostrarSecao('vendedores', true)" class="back-button">← Voltar para Vendedores</a>
+            <h2 id="titulo-vendedor-clientes"></h2>
+            <h3>Clientes</h3>
+            <ul class="lista-clientes"></ul>
+        </section>
+
+        <section id="cliente-produtos" class="secao">
+            <a href="#" onclick="mostrarVendedor(sessionStorage.getItem('vendedorAtual'))" class="back-button">← Voltar para Clientes</a>
+            <h2 id="titulo-cliente-produtos"></h2>
+            <h3>Produtos do Cliente</h3>
+            <ul class="lista-produtos"></ul>
+        </section>
+
+        <section id="produto-detalhes" class="secao">
+            <a href="#" onclick="mostrarCliente(sessionStorage.getItem('clienteAtual'), sessionStorage.getItem('vendedorAtual'))" class="back-button">← Voltar para o Cliente</a>
+            <div class="produto-detalhes">
+                <h2 id="titulo-produto"></h2>
+                <p><strong>Fabricante:</strong> <span id="fabricante-produto"></span></p>
+                <p><strong>Preço Sugerido:</strong> <span id="preco-produto"></span></p>
+
+                <h3>Especificações</h3>
+                <table class="tabela-especificacoes">
+                    <thead>
+                        <tr>
+                            <th>Especificação</th>
+                            <th>Detalhes</th>
+                        </tr>
+                    </thead>
+                    <tbody id="corpo-tabela-especificacoes"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <section id="clientes" class="secao">
+            <h2>Clientes</h2>
+            <ul class="lista-opcoes">
+                <li class="card" onclick="mostrarEquipamentos('coletores')"><h3>Coletores</h3></li>
+                <li class="card" onclick="mostrarEquipamentos('impressoras')"><h3>Impressoras</h3></li>
+                <li class="card" onclick="mostrarEquipamentos('rfid')"><h3>RFID</h3></li>
+                <li class="card" onclick="mostrarEquipamentos('terminais')"><h3>Terminais de Consulta</h3></li>
+            </ul>
+        </section>
+
+        <section id="equipamentos-cliente" class="secao">
+            <a href="#" onclick="mostrarSecao('clientes')" class="back-button">← Voltar para as Opções</a>
+            <h2 id="titulo-equipamentos"></h2>
+            <p id="descricao-equipamentos"></p>
+        </section>
+
+    <section id="upload-planilha" class="secao upload-moderno">
+    <div class="upload-box">
+        <div class="upload-header">
+            <div class="robo-icon">
+                <img src="{{ url_for('static', filename='robo.webp') }}" alt="Assistente ZHAYA">
+            </div>
+            <h2>Registrar Preços</h2>
+        </div>
+        
+        <div class="upload-body">
+            <p>Para atualizar os preços, anexe a nova planilha de produtos (arquivo .xlsx ou .xls).</p>
+            
+           <form id="upload-form">
+    <div class="file-input-container">
+        <input type="file" id="planilha-input" name="planilha" accept=".xlsx, .xls" style="display: none;">
+        
+        <button type="button" onclick="document.getElementById('planilha-input').click()" class="custom-file-button">
+            Escolher Planilha
+        </button>
+        <span id="file-name-display" class="file-name">Nenhum arquivo selecionado</span>
+    </div>
+
+    <div class="action-buttons">
+        
+        <button type="button" onclick="mostrarSecao('inicial')" class="back-button-upload">Voltar</button>
+        
+        <button type="submit" class="submit-button">Enviar e Registrar</button>
+    </div>
+    </form>
+
+<section id="registrar-menu" class="secao" style="display: none;">
+    <div class="menu-box">
+        <h2>O que você deseja registrar?</h2>
+        <p>Selecione uma opção para continuar o processo de registro ou atualização.</p>
+
+        <button class="menu-option-btn" onclick="mostrarSecao('registro-vendedores')">
+            Registrar Novos Vendedores
+        </button>
+        
+        <button class="menu-option-btn" onclick="mostrarSecao('registro-precos')">
+            Atualizar Preços (Planilha)
+        </button>
+        
+        <button class="menu-back-btn" onclick="mostrarSecao('inicial')">Voltar ao Início</button>
+
+    </div>
+</section>
+
+<section id="registro-vendedores" class="secao" style="display: none;">
+    <h2>Registro de Novos Vendedores</h2>
+    <p>Formulário de cadastro de vendedores virá aqui.</p>
+    <button class="menu-back-btn" onclick="mostrarSecao('registrar-menu')">Voltar ao Menu</button>
+</section>
+
+</section>
+        
+    </main>
+<div class="chatbot-container">
+    <div class="chatbot-toggle" onclick="toggleChatbot()">
+        <img src="{{ url_for('static', filename='robo.webp') }}" alt="Assistente de IA">
+    </div>
+    <div class="chatbot-window">
+        <div class="chatbot-header">
+            <div class="header-left">
+                <span>Zhaya</span> 
+            </div>
+            
+            <div class="header-buttons">
+                <button class="home-btn" id="home-button" onclick="resetChat()">New Chat</button> 
+                <span class="maximize-btn" onclick="toggleMaximize()">□</span>
+                <span class="close-btn" onclick="toggleChatbot()">×</span>
+            </div>
+        </div>
+        <div class="chatbot-body">
+            </div>
+    </div>
+</div>
+    
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
